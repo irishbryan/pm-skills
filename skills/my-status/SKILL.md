@@ -34,10 +34,10 @@ Turn recent PM work into a short update that emphasizes outcomes, next steps, an
 - Keep the output Slack-ready and concrete.
 - Use `examples/output.md` as the canonical output shape.
 - Keep the title unnumbered. Immediately after it, write one clear, concise, concrete line in the form `**tl;dr:** ...` with the most important outcome, next priority, and material risk or ask when present.
-- Treat the `tl;dr` as the unnumbered lead, not a section. Follow it with sequential numbered section headings: `Progress`, `Next`, and `Risks and Asks`.
-- Use hierarchically numbered subheadings only when a genuine nested structure is needed. Do not use bold or italic labels as substitute section headings.
+- Treat the `tl;dr` as the unnumbered lead, not a section. Follow it with unnumbered section headings: `PROGRESS`, `WHAT'S NEXT`, and `RISKS/ASKS`.
 - Use the example sections in that order only.
-- Use a short paragraph when a section contains one coherent point. When a section needs multiple distinct points, use a numbered list to make the update easier to scan.
+- Use a numbered list in each section, even for a single item, restarting at 1 for each section.
+- Prefix each item in `RISKS/ASKS` with `RISK:` or `ASK:` as appropriate; include blockers as risks.
 - Apply bolding per numbered list. If every item in a list is one sentence, do not bold any item. If any item has two or more sentences, bold exactly the first sentence of every item in that list and keep all later sentences normal. Never mix bolded and unbolded first sentences within the same list; a bold sentence is content, not a substitute section heading.
 - Keep the full answer to 250 words or less.
 - Focus on outcomes and impact, not issue IDs.
