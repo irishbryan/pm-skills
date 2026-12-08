@@ -4,18 +4,18 @@
 
 | Topic | Status | Finding |
 |---|---|---|
-| Name & TL;DR | 🔴 Needs fixing | Name vague; TL;DR lacks a concrete outcome. |
-| Problem | 🟢 Ready | Admins invite teammates one at a time. |
-| Pitch & scope | 🟢 Ready | Bulk invites; role management excluded. |
-| Success | 🟡 Needs work | Invitation-time target and assessment date missing. |
-| Milestones | 🔴 Needs fixing | No pilot or rollout checkpoints. |
-| Dates | 🟢 Ready | Started Dec 1, 2026; target Jan 2027. |
-| Owner & update | 🟢 Ready | Alex owns it; updated Dec 7, 2026. |
+| Name & TL;DR | 🔴 Fix | Name and summary hide the outcome |
+| Problem | 🟢 Ready | Inviting teammates one by one is slow |
+| Pitch & scope | 🟢 Ready | Bulk invites without role changes |
+| Success | 🟡 Improve | No invitation-time target |
+| Milestones | 🔴 Fix | Workstream names lack completion tests |
+| Dates | 🟢 Ready | Delivery planned for January 2027 |
+| Owner & update | 🟢 Ready | Alex owns it and updates weekly |
 
 **Next actions**
 
-1. Define pilot and rollout checkpoints with dates.
-2. Set an invitation-time target and assessment date.
-3. Rename to **Add bulk member invites** and rewrite the TL;DR around the problem and outcome.
+1. Define dated milestones with pass or fail criteria.
+2. Set an invitation-time target and measurement date.
+3. Rename to **Add bulk member invites** and rewrite the summary.
 
 No changes applied.

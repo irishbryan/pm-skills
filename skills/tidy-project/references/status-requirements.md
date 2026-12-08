@@ -13,6 +13,8 @@ Use the team's explicit conventions first. These are adjustable defaults, not cl
 
 Treat cells as required unless marked optional or conditional. Evaluate the standard for the mapped stage, rather than demanding delivery artifacts for every project. Existing useful information should be preserved even when not required. Explain a project-specific exception such as ongoing operational work without a single completion date.
 
+At every applicable stage, milestone titles name outcomes rather than workstreams. Their descriptions define observable yes-or-no completion tests and the evidence required. A discovery checkpoint can record a decision. A delivery checkpoint can prove a capability works for a defined rollout population. Follow the falsifiable-milestone guidance in SKILL.md and keep planned readiness separate from actual completion.
+
 Additional scorecard checks:
 
 - Name and TL;DR: required at every stage; discovery names may describe the investigation and summaries should state its intended learning. Closed-project summaries distinguish observed outcomes from original aims.
