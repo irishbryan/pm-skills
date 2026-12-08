@@ -1,11 +1,11 @@
 ---
 name: pm-skills:tidy-project
-description: Review and improve an existing project, or work through a team's projects one at a time, until scope, ownership, success measures, timing, and updates are clear. Use with Linear, another connected project management tool, or pasted project details.
+description: Audit a project's name, summary, problem, pitch, milestones, and dates against its status, then help draft improvements in chat for confirmation before updating. Use for project scorecards and guided cleanup in Linear, Jira, another connected tracker, or pasted project details.
 ---
 
 # Purpose
 
-Guide a PM from an incomplete project to one that is clear, current, and ready to coordinate around. Identify substantive gaps, help resolve them, and update the project when authorized.
+Return an evidence-backed project scorecard, then help the PM resolve gaps through focused questions and relevant PM skills. Draft concrete changes in chat before applying confirmed updates.
 
 # When to use
 
@@ -22,6 +22,13 @@ Guide a PM from an incomplete project to one that is clear, current, and ready t
 
 # Instructions
 
+## Choose the workflow
+
+- `Audit`, `check`, or `review this project`: return the scorecard and prioritized gaps. Stop without starting interviews, drafting a full replacement brief, or editing the tracker. A suggested name or TL;DR may accompany its failed check.
+- `Tidy this project`: inspect, show the scorecard, interview for material missing details, and use relevant supporting skills to draft improvements in chat. This wording does not authorize tracker edits, document creation, comments, or published updates.
+- Before applying drafts, show their exact text or field values and destinations, then ask whether to apply all, selected, or none of the proposed changes. Answers to interview questions or agreement with an idea are not permission to publish it. Await an affirmative answer identifying the changes to apply; silence is not confirmation.
+- Honor explicit instructions to update and approval already given for specific changes. Do not repeatedly request the same authorization or treat approval for one change as approval for other drafts. An explicit user instruction to apply changes without a separate review overrides the default draft-first workflow.
+
 ## Find the project and establish scope
 
 - Use local context only for defaults like team, role, product area, and timezone. Do not treat it as project evidence.
@@ -29,34 +36,39 @@ Guide a PM from an incomplete project to one that is clear, current, and ready t
 - Check the available tool's actual read and write capabilities. If it cannot access the requested project, explain the limitation and ask for access or pasted details. If it can read but cannot write, continue the review and provide ready-to-paste edits.
 - For a team or portfolio, list projects within the requested scope, following pagination when available. State any incomplete coverage. Keep a compact queue of projects reviewed, current, remaining, or skipped, and work through one at a time. Honor the user's order; otherwise start with an active project with obvious gaps.
 - Read the selected project's fields, description, linked scope documents, and recent updates as needed. Keep evidence gathering scoped to that project; do not search every connected source by default.
-- If given an issue link, explain the project focus and offer to review its parent project or adapt the checks to the issue. Do not silently expand an issue request into a team-wide review.
+- Confirm the intended unit of work from the link and evidence: a bounded initiative may be represented as a project, epic, or another tracker object. Do not audit an entire workspace container when the user means a specific initiative. If an ordinary issue link leaves scope unclear, ask whether to review that issue or its parent initiative; do not silently expand to a team-wide review.
 - Adapt the checks to project stage and explicit team conventions. Discovery and internal projects are not universally excluded. Treat campaign-specific exclusions, labels, or deadlines as applicable only when the user adopts those rules.
 
 ## Assess readiness
 
-Use the following defaults, adjusted to the agreed scope. Assess the usefulness and consistency of the information, not merely whether fields are populated.
+Read [references/status-requirements.md](references/status-requirements.md) to select requirements for the project's stage. Report the actual status and its stage mapping; label an uncertain mapping and ask only when it materially changes the assessment. Explicit team conventions override these defaults. Assess useful, consistent content, not document titles or populated fields. One brief can satisfy multiple checks; separate documents and exact PM skill templates are not required.
 
 | Check | What good looks like |
 |---|---|
+| Project name | A short, concrete description of the change and its scope, distinguishable from adjacent projects. Apply the naming guidance below. |
+| TL;DR | One or two short sentences connecting affected users, their specific problem, and the intended outcome. Apply the summary guidance below. |
 | Owner and team | One accountable owner, plus the participating team and relevant contributors. Use a team lead default only when the team's convention supports it. |
 | Classification | The relevant mission, strategic connection, or project type where useful. Organization-specific labels such as Mission, Big Bet, or Internal are conventions, not universal requirements. |
-| Scope | A concise, roughly one-page explanation of the problem, affected users, intended solution, and boundaries. Preserve useful detail in linked documents. |
+| Problem frame | A clear problem, affected users, impact, evidence and material unknowns, with constraints and non-goals appropriate to the stage. |
+| Product pitch | A proposed approach, intended outcome, appetite or effort boundary, success signals, and scope boundaries. It remains consistent with the problem and current delivery scope. |
 | Success | Meaningful success measures with known baselines and agreed targets, including how and when they will be assessed. For discovery, agree on the learning or decision needed rather than inventing a launch outcome. |
 | Timing | A credible start and target date or period. Preserve month or quarter precision when that is all the evidence supports; distinguish an estimate from a commitment and avoid placeholder dates. |
-| Milestones | Useful outcomes, dependency deadlines, or rollout checkpoints. Optional by default, recommended for work longer than four weeks or with complex dependencies. |
+| Milestones | Useful learning, delivery, dependency, or rollout checkpoints with timing and progress appropriate to the stage. A small project may need only one meaningful completion checkpoint. |
 | Progress update | A current account of progress, next steps, and material risks or blockers. Use the team's cadence, defaulting to weekly for active projects. A kickoff update can establish the starting point for new work. |
 
 - Map information to the tool's native fields where possible, or to its project description or an appropriate project document. For a Basecamp-style workspace without equivalent labels or metric fields, a short project brief can hold the same information. Verify available capabilities rather than assuming a particular tool supports them.
-- Separate `Met`, `Gap`, `Not verified`, and `Not applicable`. Give a brief reason for inapplicable checks. Unsupported fields do not make the underlying information inapplicable; find a suitable home when it matters.
-- Distinguish required gaps from optional recommendations. Recommended milestones do not block readiness unless the user or team makes them a requirement.
+- Use `Met`, `Partial`, `Inadequate`, `Missing`, `Unverified`, and `Not applicable`. Partial means information is useful but needs improvement; Inadequate means content exists but does not fulfill the check, such as a name that fails to identify the work. Missing means absence was established within the inspected sources; Unverified means access or evidence is insufficient. An inaccessible linked brief is Unverified, not Missing. Give a reason for Not applicable; unsupported native fields alone are not a reason.
+- Distinguish stage requirements from optional recommendations when assessing. Present traffic lights by topic rather than a numeric score or percentage. Drafts do not change the current-project assessment. Keep applicability and verification limits explicit where they affect the result.
+- Report `Meets audit requirements`, `Gaps found`, or `Verification needed`. When gaps and unverifiable items coexist, report both. Passing this documentation audit does not establish delivery health.
+- Check for contradictions between fields and documents, overdue unfinished milestones, and stale dates or scope. Cite the conflicting evidence without inventing a resolution.
 - Missing baselines, targets, dates, or evidence remain visible gaps until resolved or explicitly made inapplicable for a sound reason. A plan to obtain missing information is useful progress, but does not establish that information.
 - For dormant or finished projects, establish whether the lifecycle status is accurate before polishing delivery details. Propose an appropriate status change when supported by evidence; do not close, pause, or cancel projects merely to improve readiness counts.
 
 ## Help resolve the gaps
 
-- This skill is conversational. Present a short assessment and the most useful next step, then ask one or two focused questions at a time. Use information already gathered; do not repeat a full interview or force every project through every supporting skill.
-- Address foundational gaps before cosmetic edits: clarify the problem and scope before deriving measures or dates. Resolve small gaps directly.
-- When a gap needs more work, explain the benefit of a relevant supporting skill and offer to use it. Carry the current project context and evidence into the exercise, then return to this review with the result.
+- Tidy mode is conversational. Present the scorecard before interviewing. Use information already gathered; do not repeat a full interview or force every project through every supporting skill. Audit-only mode stops with its findings.
+- In tidy mode, address foundational gaps before cosmetic edits: clarify the problem and scope before deriving measures or dates. Draft small improvements directly. Ask one or two material questions at a time and explain what decision they unblock; do not repeat questions answered by project evidence.
+- When a gap needs a supporting skill, briefly explain why and use it within the drafting workflow. Carry the current evidence and answers into that exercise, then return its result to the proposed changes. Do not require the user to invoke each skill separately or restart its full interview.
 
 | Gap | Supporting skill | Intended contribution |
 |---|---|---|
@@ -67,30 +79,41 @@ Use the following defaults, adjusted to the agreed scope. Assess the usefulness 
 | Missing or stale project update | `pm-skills:team-status` | Draft an update restricted to this project's progress, risks, and next steps. |
 | A requested update on personal contributions | `pm-skills:my-status` | Clarify the individual's progress, next steps, and asks. |
 
-- Read a supporting skill when using it, through the installed skill or its sibling `../<skill-name>/SKILL.md` in this repo, and preserve the selected project and tool scope. Its preferred source or output conventions must not expand the review. For example, do not search unrelated team work for a project update or require an MMDD shorthand to pass readiness.
+- Read a supporting skill when using it, through the installed skill or its sibling `../<skill-name>/SKILL.md` in this repo. Preserve the selected project, existing answers, and draft-first workflow; supporting skills do not authorize external edits. Their preferred source or output conventions must not expand the review. For example, do not search unrelated team work for a project update or require an MMDD shorthand to pass readiness.
 - Supporting skills are optional. If unavailable, continue with focused questions and draft the relevant project content without claiming that the skill ran.
 - If the user asks to fast-track, use available evidence and ask only for material missing inputs. Keep unresolved items explicit.
 - Never invent owners, stakeholder agreement, progress, metrics, dates, or evidence. Label proposed choices as proposals until confirmed. Do not rewrite sound existing content just to match a template.
 
+## Improve the name and TL;DR
+
+- Rate quality, not just presence: both the name and TL;DR must be clear, concise, and concrete. Green means a reader can identify the work, problem, and intended outcome at a glance. Yellow means the meaning is clear but wording needs tightening. Red means either item is vague, misleading, obscured by jargon or verbosity, or absent. Describe the actual defect: `Name vague; TL;DR lacks a concrete outcome`, not `Missing` when text exists.
+- Prefer a concrete action and object, adding the user, workflow, or surface when it meaningfully narrows scope: `Add bulk member invites` or `Let workspace admins export invoices`. Avoid vague labels such as `Onboarding v2`, `Platform improvements`, and unexplained codenames. Preserve useful established names when they already communicate scope.
+- Make the name distinguish this work from adjacent work without listing every exclusion. Put material exclusions in the TL;DR or brief. Never imply a broader capability than the evidence supports.
+- Write the TL;DR around who experiences what problem and what becomes possible or improves. Include the approach only when established; distinguish intended outcomes from verified results. During discovery, state the learning or decision sought instead of promising a solution.
+- Example: `Workspace admins invite teammates one at a time, making large-team setup slow. This project aims to let them invite multiple members in one step; role management is outside its scope.`
+- When either check fails, provide one recommended replacement and a brief reason, supported by existing evidence or interview answers. If scope is too unclear, identify the missing decision before proposing definitive wording. Finalize the name and TL;DR after foundational gaps are resolved.
+
 ## Apply changes and verify
 
-- Review or draft requests do not authorize external edits. Prepare concrete field changes and text before asking for any needed authorization. Honor explicit instructions to update the project and authorization already given; do not repeatedly ask for the same permission.
+- Present exact proposed replacements in chat, with their destinations and material assumptions, before requesting confirmation to update. Keep unresolved gaps visible; a draft that describes a gap does not resolve it. Apply only confirmed changes, subject to the workflow and existing authorization above.
 - Use an existing appropriate destination for scope and progress content. Identify the destination before creating a new document or publishing an update. Project cleanup does not authorize messages to unrelated channels or people.
-- Before writing, check that the relevant project content has not changed since the review and reconcile any newer information. Preserve unrelated fields and useful existing text.
+- Before writing, check that the relevant project content has not changed since the review and reconcile any newer information. Preserve unrelated fields and useful existing text. If newer content materially changes an approved replacement, show the revised draft for confirmation rather than overwriting it under stale approval.
 - Make only the authorized changes. Read them back and rerun the affected readiness checks. If a write fails or its outcome is uncertain, inspect the current state before retrying; avoid duplicate updates or documents.
-- Distinguish changes applied, drafts prepared, and changes that failed or could not be verified. If all applicable checks are satisfied only in prepared edits, report `Ready in draft`. Report `Ready — verified in project` only after the tool confirms the required information is present. Otherwise report `Needs input` or `Verification needed` and name the remaining gaps.
+- Distinguish prepared drafts, applied changes, and failed or unverified writes. Keep the current-project scorecard separate from expected improvements in drafts. Report `Meets audit requirements — verified in project` only after readback confirms all applicable required checks. Otherwise name the remaining gaps and verification limits.
 - After finishing a project, update the queue and offer to continue to the next one. If the user already asked to work through the whole queue, continue within that scope, pausing only for needed input or authorization.
 - Run upkeep when invoked. Do not create recurring monitoring or automations unless requested.
 
 ## Present the result
 
-- Use `examples/output.md` as the canonical review shape. Keep the title unnumbered, followed immediately by a concrete `**tl;dr:** ...` stating readiness and the main remaining gap or completed improvement.
-- Follow with sequential numbered sections: `Readiness`, `Changes`, and `Next Step`. Use a compact readiness table with `Check`, `Status`, and `Evidence or gap`. Group related checks when their status is the same and the meaning remains clear.
-- In `Changes`, distinguish proposed edits from applied and verified edits. Show exact replacement text or field values when preparing changes for review or manual use. Do not duplicate lengthy existing content.
-- In `Next Step`, give the focused question, useful skill suggestion, or next project. For a queue, include brief progress and make skipped projects distinguishable from completed ones.
-- Use short paragraphs for coherent points and numbered lists for distinct items. If any item in a numbered list has multiple sentences, bold the first sentence of every item in that list; otherwise leave the list unbolded. Do not use bold labels as substitute section headings.
-- Link projects and supporting evidence when URLs are available. Keep the review concise, usually under 400 words excluding replacement content. Do not claim readiness merely because edits were attempted.
+- Use [examples/output.md](examples/output.md) as the canonical shape: project name and actual status, a short traffic-light table, then at most three prioritized actions. Aim for 150 words or fewer for the initial scorecard, excluding later exact drafts. Do not add a narrative recap, numeric score, required-field column, or multiple numbered sections.
+- Use columns `Topic`, `Status`, and `Finding`. Map Met to `🟢 Ready`, Partial to `🟡 Needs work`, Inadequate or Missing to `🔴 Needs fixing`, and Unverified to `⚪ Unverified`. Keep text labels so meaning does not depend on color. Red identifies a requirement that is absent or not meaningfully satisfied for this stage, not general delivery risk. Use the finding to distinguish poor content from absent content. Omit inapplicable topics unless an explanation is material; mark any optional recommendation as optional.
+- Default topics are `Name & TL;DR`, `Problem`, `Pitch & scope`, `Success`, `Milestones`, `Dates`, and `Owner & update`. Adapt to applicable checks and team conventions. For grouped topics, use the most severe known required gap (red before yellow), and state which component is affected. Disclose any unverified component in the finding even if another gap sets the color; never mark a group Ready when a required component is unverified. If there are no known gaps but verification is incomplete, use Unverified.
+- Keep each finding to a concrete phrase, usually under ten words. Green rows need only a brief fact. Link the topic or finding to supporting evidence where available instead of adding an evidence paragraph. Do not hide material contradictions or access limits to meet the length target.
+- End with `Next actions` and up to three concrete actions, ordered by what unblocks the project. Start each with a verb and name the decision or deliverable: `Set a target for invitation time`, not `Improve success metrics`. Combine related fixes; leave other gaps visible in the table. Include an owner or deadline only when established. If nothing needs action, say so without inventing work.
+- In tidy mode, work through these actions using focused questions and supporting skills. Keep skill names and workflow explanations out of the initial scorecard unless useful to the user. Audit-only mode stops with the scorecard and actions.
+- Show exact draft text and destinations separately when ready for review, then request confirmation before applying. Do not reproduce the whole scorecard on every interview turn. State `No changes applied` once while work is draft-only; after authorized writes, summarize applied changes and refresh the affected traffic lights from readback.
+- For a queue, add one compact progress line distinguishing audited, awaiting input or confirmation, updated, remaining, and skipped projects.
 
 # Output
 
-A concise project readiness review, concrete improvements or applied changes, and a guided next step toward resolving the remaining gaps. For a team or portfolio, preserve a visible queue and complete the review one project at a time.
+A concise, status-aware scorecard and, in tidy mode, guided clarification and concrete drafts in chat for confirmation before updating. After authorized changes, return a verified scorecard. For a team or portfolio, preserve a visible queue and review one project at a time.
