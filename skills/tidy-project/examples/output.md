@@ -1,21 +1,20 @@
-<!-- Fictional initial scorecard. In live reviews, link topics or findings to inspected evidence. Exact drafts and confirmation follow during the tidy conversation. -->
+<!-- Fictional Lovable project. Link findings to inspected evidence in a live review. Draft changes separately and obtain confirmation before applying. -->
 
 # Onboarding v2 · In progress
 
 | Topic | Status | Finding |
 |---|---|---|
-| Name & TL;DR | 🔴 Fix | Name and summary hide the outcome |
+| Name | 🔴 Fix | Name does not identify the change |
+| TL;DR | 🟡 Improve | Summary omits the problem |
+| Milestones | 🔴 Fix | Milestones don’t say what will be finished |
 | Problem | 🟢 Ready | Inviting teammates one by one is slow |
-| Pitch & scope | 🟢 Ready | Bulk invites without role changes |
-| Success | 🟡 Improve | No invitation-time target |
-| Milestones | 🔴 Fix | Workstream names lack completion tests |
-| Dates | 🟢 Ready | Delivery planned for January 2027 |
-| Owner & update | 🟢 Ready | Alex owns it and updates weekly |
+| Target date (MMDD) | 🟢 Ready | 0115 (January 15, 2027), estimated |
+| Pitch | 🟢 Ready | Bulk invites with clear scope and effort |
 
 **Next actions**
 
-1. Define dated milestones with pass or fail criteria.
-2. Set an invitation-time target and measurement date.
-3. Rename to **Add bulk member invites** and rewrite the summary.
+1. Give each milestone an outcome, date, and “Done when” statement.
+2. Rename to **Add bulk member invites**.
+3. Add the problem to the summary.
 
 No changes applied.
