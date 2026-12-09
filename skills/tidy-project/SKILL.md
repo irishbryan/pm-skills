@@ -1,6 +1,6 @@
 ---
 name: pm-skills:tidy-project
-description: Audit a project's name, summary, problem, pitch, milestones, and dates against its status, then help draft improvements in chat for confirmation before updating. Use for project scorecards and guided cleanup in Linear, Jira, another connected tracker, or pasted project details.
+description: Audit a project's name, summary, problem, pitch, milestones, dates, and recent status updates against its status, then help draft improvements in chat for confirmation before updating. Use for project scorecards and guided cleanup in Linear, Jira, another connected tracker, or pasted project details.
 ---
 
 # Purpose
@@ -51,10 +51,11 @@ Read [references/status-requirements.md](references/status-requirements.md) to s
 | Problem | A framed problem explains affected users, their difficulty, impact, and supporting evidence or known uncertainty. |
 | Target date | A stated delivery date appropriate to the stage. At Lovable, display it as MMDD with the readable date and year. Distinguish an estimate from a commitment. |
 | Pitch | A project pitch explains the proposed approach, intended outcome, scope boundaries, and appetite or effort limit. |
+| Status update | During active development, a recently shared update clearly states progress, blockers or risks, and the next step. |
 
-Use these six checks in this order. Ownership, updates, classification, and detailed measurement plans are context, not additional default scorecard requirements. Expand the audit only when the user explicitly asks. Success signals may inform the pitch without creating a separate measurement audit.
+Use these seven checks in this order. Ownership, classification, and detailed measurement plans are context, not additional default scorecard requirements. Expand the audit only when the user explicitly asks. Success signals may inform the pitch without creating a separate measurement audit.
 
-Assess all six for clarity, concision, and concrete meaning. Presence alone does not pass. A problem frame must name the actual difficulty, a pitch must say what will change and what is excluded, and dates must be unambiguous. Preserve useful detail in linked documents while making the project overview understandable at a glance.
+Assess all seven for clarity, concision, and concrete meaning. Presence alone does not pass. A problem frame must name the actual difficulty, a pitch must say what will change and what is excluded, and dates must be unambiguous. Preserve useful detail in linked documents while making the project overview understandable at a glance.
 
 - Map information to the tool's native fields where possible, or to its project description or an appropriate project document. For a Basecamp-style workspace without equivalent labels or metric fields, a short project brief can hold the same information. Verify available capabilities rather than assuming a particular tool supports them.
 - Use `Met`, `Partial`, `Inadequate`, `Missing`, `Unverified`, and `Not applicable`. Partial means information is useful but needs improvement; Inadequate means content exists but does not fulfill the check, such as a name that fails to identify the work. Missing means absence was established within the inspected sources; Unverified means access or evidence is insufficient. An inaccessible linked brief is Unverified, not Missing. Give a reason for Not applicable; unsupported native fields alone are not a reason.
@@ -76,6 +77,7 @@ Assess all six for clarity, concision, and concrete meaning. Presence alone does
 | Vague solution, scope, or success direction | `pm-skills:shape-product-pitch` | Develop a bounded proposal and useful success signals. |
 | A pitch needs a clearer success signal | `pm-skills:measure-impact` | Clarify the intended outcome without adding a separate measurement audit. |
 | Weak dates, sequencing, or milestones | `pm-skills:estimate-timeline` | Work through dependencies, rollout, and scope tradeoffs. |
+| Missing, stale, or vague status update | `pm-skills:team-status` | Draft a concise update for this project from verified progress, risks, and next steps. |
 
 - Read a supporting skill when using it, through the installed skill or its sibling `../<skill-name>/SKILL.md` in this repo. Preserve the selected project, existing answers, writing rules, and draft-first workflow. Supporting skills do not authorize external edits. Their preferred source or output conventions must not expand the review. For example, do not search unrelated team work or impose Lovable's MMDD convention on another organization.
 - Supporting skills are optional. If unavailable, continue with focused questions and draft the relevant project content without claiming that the skill ran.
@@ -98,6 +100,15 @@ Assess all six for clarity, concision, and concrete meaning. Presence alone does
 - At Lovable, MMDD is the target date shorthand. Render a known date as `0115 (January 15, 2027)` and label an estimate as an estimate. A native target-date field is sufficient evidence. Do not require the shorthand in the project name or rename the project to add it.
 - If only a month or quarter is known, preserve that window and mark the date as needing clarification when a day-level target is required. Never invent the day or year. Check that any existing MMDD agrees with the native target date and current project plan.
 - Outside Lovable, follow the team's date convention. Stage requirements determine whether a delivery date, a decision date, or no target is appropriate.
+
+## Check recent status updates
+
+- Score this check during active development, including active discovery, implementation, and rollout. For backlog, work awaiting a start, paused, completed, or canceled projects, use `Not needed` unless an explicit team convention requires updates. If activity conflicts with the stated stage, flag the mismatch before deciding applicability.
+- Inspect the latest shared update for this project. Prefer native project updates. An accessible team update, document, or message also counts when it clearly covers this project and was shared with its audience. Do not search unrelated channels. Drafts, issue activity, automated reminders, and field edits do not count as shared status updates.
+- Use the publication or sharing date, not the last-edited date. Compare it with the audit date in the team's timezone using calendar days. Show the date and age, such as `November 29, 2026 · 10 days ago`, and link to the update. Never infer freshness from the project's last-modified timestamp.
+- Default freshness ratings are green for 0–7 days, yellow for 8–14 days, and red for more than 14 days or no shared update. Follow an explicit team cadence when supplied and state any different threshold briefly. Inspect enough update history to establish the latest shared update. If access or coverage cannot establish it, use `Unverified` rather than claiming none exists.
+- Recency alone does not pass. The update must clearly state concrete progress, blockers or risks, and the next step. An explicit statement that there are no blockers is sufficient. A recent but vague or incomplete update is yellow. Stale or missing updates remain red. Name the actual defect rather than calling existing content missing.
+- When this check needs action, recommend posting a concise update with progress, blockers or risks, and the next step. In tidy mode, draft it from verified evidence and ask only for missing facts. Show the exact text and destination for confirmation before publishing. A draft does not improve the current score.
 
 ## Make milestones falsifiable
 
@@ -130,8 +141,8 @@ Illustrative replacements need their own confirmed scope, dates, and criteria be
 ## Present the result
 
 - Use [examples/output.md](examples/output.md) as the canonical shape. Show the project name and actual status, a short traffic-light table, then at most three prioritized actions. Aim for 120 words or fewer for the initial scorecard, excluding later exact drafts. Do not add a narrative recap, numeric score, required-field column, or multiple numbered sections.
-- Use columns `Topic`, `Status`, and `Finding`. Map Met to `🟢 Ready`, Partial to `🟡 Improve`, Inadequate or Missing to `🔴 Fix`, and Unverified to `⚪ Unverified`. Keep text labels so meaning does not depend on color. Red identifies a requirement that is absent or not meaningfully satisfied for this stage, not general delivery risk. Use the finding to distinguish poor content from absent content. Keep all six topics visible. Use `— Not needed` for a topic not required at this stage and briefly explain why. Do not mark optional content as a required gap.
-- The six rows are `Name`, `TL;DR`, `Milestones`, `Problem`, `Target date`, and `Pitch`, in that order. At Lovable, label the date row `Target date (MMDD)`. Do not combine the name and TL;DR or add other default rows. Never mark a topic Ready when its required content is unverified.
+- Use columns `Topic`, `Status`, and `Finding`. Map Met to `🟢 Ready`, Partial to `🟡 Improve`, Inadequate or Missing to `🔴 Fix`, and Unverified to `⚪ Unverified`. Keep text labels so meaning does not depend on color. Red identifies a requirement that is absent or not meaningfully satisfied for this stage, not general delivery risk. Use the finding to distinguish poor content from absent content. Keep all seven topics visible. Use `— Not needed` for a topic not required at this stage and briefly explain why. Do not mark optional content as a required gap.
+- The seven rows are `Name`, `TL;DR`, `Milestones`, `Problem`, `Target date`, `Pitch`, and `Status update`, in that order. At Lovable, label the date row `Target date (MMDD)`. Do not combine the name and TL;DR or add other default rows. Never mark a topic Ready when its required content is unverified.
 - Keep each finding to one concrete point, usually three to seven words. Prefer `Milestones don’t say what will be finished`. Avoid ambiguous phrases such as `Workstream names lack completion tests` or `Milestones could be more actionable`. Use `Done when` rather than `test` when asking how completion will be confirmed. Green rows need only a brief fact. Put secondary details in the draft conversation. Link the topic or finding to supporting evidence where available instead of adding an evidence paragraph. Do not hide material contradictions or access limits to meet the length target.
 - Write short, direct sentences in scorecards, questions, and drafts. Do not join clauses with semicolons, colons, or em dashes. Use a period, a conjunction, or a separate row. Preserve punctuation inside URLs, identifiers, and quoted source text when necessary.
 - End with `Next actions` and up to three concrete actions, ordered by what unblocks the project. Start each with a verb and name the decision or deliverable: `Set a delivery date`, not `Improve planning`. Combine related fixes; leave other gaps visible in the table. Include an owner or deadline only when established. If nothing needs action, say so without inventing work.
