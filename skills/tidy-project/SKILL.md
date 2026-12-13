@@ -49,7 +49,7 @@ Read [references/status-requirements.md](references/status-requirements.md) to s
 | TL;DR | Present and useful. One or two short sentences state the problem and intended outcome. |
 | Milestones | Clear, concise names say what will be finished. Each has a target date and a `Done when` statement that makes completion observable. |
 | Problem | A framed problem explains affected users, their difficulty, impact, and supporting evidence or known uncertainty. |
-| Target date | A stated delivery date appropriate to the stage. At Lovable, display it as MMDD with the readable date and year. Distinguish an estimate from a commitment. |
+| Target date | A stated delivery date appropriate to the stage. Distinguish an estimate from a commitment. |
 | Pitch | A project pitch explains the proposed approach, intended outcome, scope boundaries, and appetite or effort limit. |
 | Status update | During active development, a recently shared update clearly states progress, blockers or risks, and the next step. |
 
@@ -77,9 +77,9 @@ Assess all seven for clarity, concision, and concrete meaning. Presence alone do
 | Vague solution, scope, or success direction | `pm-skills:shape-product-pitch` | Develop a bounded proposal and useful success signals. |
 | A pitch needs a clearer success signal | `pm-skills:measure-impact` | Clarify the intended outcome without adding a separate measurement audit. |
 | Weak dates, sequencing, or milestones | `pm-skills:estimate-timeline` | Work through dependencies, rollout, and scope tradeoffs. |
-| Missing, stale, or vague status update | `pm-skills:team-status` | Draft a concise update for this project from verified progress, risks, and next steps. |
+| Missing, stale, or vague status update | `pm-skills:status-update` | Draft a concise update for this project from verified progress, risks, and next steps. |
 
-- Read a supporting skill when using it, through the installed skill or its sibling `../<skill-name>/SKILL.md` in this repo. Preserve the selected project, existing answers, writing rules, and draft-first workflow. Supporting skills do not authorize external edits. Their preferred source or output conventions must not expand the review. For example, do not search unrelated team work or impose Lovable's MMDD convention on another organization.
+- Read a supporting skill when using it, through the installed skill or its sibling `../<skill-name>/SKILL.md` in this repo. Preserve the selected project, existing answers, writing rules, and draft-first workflow. Supporting skills do not authorize external edits. Their preferred source or output conventions must not expand the review. Keep status evidence scoped to this project.
 - Supporting skills are optional. If unavailable, continue with focused questions and draft the relevant project content without claiming that the skill ran.
 - If the user asks to fast-track, use available evidence and ask only for material missing inputs. Keep unresolved items explicit.
 - Never invent owners, stakeholder agreement, progress, metrics, dates, or evidence. Label proposed choices as proposals until confirmed. Do not rewrite sound existing content just to match a template.
@@ -90,16 +90,14 @@ Assess all seven for clarity, concision, and concrete meaning. Presence alone do
 - Prefer a concrete action and object, adding the user, workflow, or surface when it meaningfully narrows scope: `Add bulk member invites` or `Let workspace admins export invoices`. Avoid vague labels such as `Onboarding v2`, `Platform improvements`, and unexplained codenames. Preserve useful established names when they already communicate scope.
 - Make the name distinguish this work from adjacent work without listing every exclusion. Put material exclusions in the TL;DR or brief. Never imply a broader capability than the evidence supports.
 - Check a proposed name against the actual change, affected object, and scope before recommending it. Shorter wording must not remove the concrete object, overstate coverage, or describe only one part of the project. Apply the same clarity standard to your own drafts as to the existing name. Do not repair an inaccurate name with a vague one.
-- Naming mistake to avoid from the Cloud Proxy review. `Start proxying all Supabase traffic` overstates coverage when the rollout has exclusions. `Move Cloud apps onto Cloud Proxy` hides that the change is routing Supabase traffic. Adding only `on publish` omits new-project setup. Keep the traffic-routing change explicit and check both setup and publish paths before proposing a name. Put detailed eligibility rules in the summary, and flag unresolved scope rather than guessing it.
 - Write the TL;DR around who experiences what problem and what becomes possible or improves. Include the approach only when established; distinguish intended outcomes from verified results. During discovery, state the learning or decision sought instead of promising a solution.
 - Example wording is `Workspace admins invite teammates one at a time, making large-team setup slow. This project aims to let them invite multiple members in one step without changing role management.` Treat the outcome as intended until verified.
 - When either check fails, provide one recommended replacement and a brief reason, supported by existing evidence or interview answers. Include the draft with the assessment when the evidence is sufficient rather than making the user ask for it. If scope is too unclear, identify the missing decision before proposing definitive wording. Finalize the name and TL;DR after foundational gaps are resolved.
 
 ## Check the target date
 
-- At Lovable, MMDD is the target date shorthand. Render a known date as `0115 (January 15, 2027)` and label an estimate as an estimate. A native target-date field is sufficient evidence. Do not require the shorthand in the project name or rename the project to add it.
-- If only a month or quarter is known, preserve that window and mark the date as needing clarification when a day-level target is required. Never invent the day or year. Check that any existing MMDD agrees with the native target date and current project plan.
-- Outside Lovable, follow the team's date convention. Stage requirements determine whether a delivery date, a decision date, or no target is appropriate.
+- Use the team's date format when specified. Otherwise use an unambiguous date with the year, such as January 15, 2027. A native target-date field is sufficient evidence. Keep the date out of the project name unless requested.
+- Keep a month, quarter, or other window at its stated precision. Flag a missing day or year only when the stage requires it. Distinguish a delivery target from a decision date and an estimate from a commitment.
 
 ## Check recent status updates
 
@@ -112,7 +110,7 @@ Assess all seven for clarity, concision, and concrete meaning. Presence alone do
 
 ## Make milestones falsifiable
 
-- A milestone names an observable end state. A project lead should be able to answer whether it happened using observable evidence or a recorded decision. `Done when` describes what must be true for completion. It does not require an automated test. Prefer a short completed-outcome title, usually three to eight words. Avoid workstream labels such as `Cloud Proxy`, `Auth`, and `Workflow runs`, or vague activities such as `Improve monitoring`.
+- A milestone names an observable end state. A project lead should be able to answer whether it happened using observable evidence or a recorded decision. `Done when` describes what must be true for completion. It does not require an automated test. Prefer a short completed-outcome title, usually three to eight words. Avoid workstream labels such as `Monitoring`, `Auth`, and `Workflow runs`, or vague activities such as `Improve monitoring`.
 - Read each milestone's description and linked work before judging it. Preserve valid criteria already there. A detailed description does not make a category title clear at a glance. State whether the title, definition of done, or date needs fixing rather than calling existing milestones missing.
 - Draft each milestone with an outcome title, a target date, and a short `Done when` statement. Name the capability or decision, its rollout scope or environment where relevant, and the evidence that proves it. A percentage of completed issues is progress evidence, not proof that the milestone outcome happened.
 - Every planned milestone needs its own target date. The project's delivery date does not substitute for milestone dates. Use the native milestone date field when available and show a readable date with the year. Label estimates. If a date is unknown, show `Date not agreed` and ask for it rather than inventing one. Missing dates prevent a green rating. Check milestone order against dependencies and the project target date.
@@ -124,7 +122,7 @@ Illustrative replacements need their own confirmed scope, dates, and criteria be
 
 | Vague title | Proposed outcome title | Target date | Done when |
 |---|---|---|---|
-| Cloud Proxy | Backend outage detection is live | Date not agreed | A controlled backend outage creates a health event for the agreed rollout population. Recovery closes the event. |
+| Monitoring | Backend outage detection is live | Date not agreed | A controlled backend outage creates a health event for the agreed rollout population. Recovery closes the event. |
 | Workflow runs | Failed workflows create health events | Date not agreed | A run meeting the agreed failure rule creates a workflow health event with the identifiers needed to investigate. |
 | Auth | Sign-in failure detection passes validation | Date not agreed | Agreed failure scenarios produce the expected events and healthy sign-ins produce none in the validation set. |
 
@@ -142,7 +140,7 @@ Illustrative replacements need their own confirmed scope, dates, and criteria be
 
 - Use [examples/output.md](examples/output.md) as the canonical shape. Show the project name and actual status, a short traffic-light table, then at most three prioritized actions. Aim for 120 words or fewer for the initial scorecard, excluding later exact drafts. Do not add a narrative recap, numeric score, required-field column, or multiple numbered sections.
 - Use columns `Topic`, `Status`, and `Finding`. Map Met to `🟢 Ready`, Partial to `🟡 Improve`, Inadequate or Missing to `🔴 Fix`, and Unverified to `⚪ Unverified`. Keep text labels so meaning does not depend on color. Red identifies a requirement that is absent or not meaningfully satisfied for this stage, not general delivery risk. Use the finding to distinguish poor content from absent content. Keep all seven topics visible. Use `— Not needed` for a topic not required at this stage and briefly explain why. Do not mark optional content as a required gap.
-- The seven rows are `Name`, `TL;DR`, `Milestones`, `Problem`, `Target date`, `Pitch`, and `Status update`, in that order. At Lovable, label the date row `Target date (MMDD)`. Do not combine the name and TL;DR or add other default rows. Never mark a topic Ready when its required content is unverified.
+- The seven rows are `Name`, `TL;DR`, `Milestones`, `Problem`, `Target date`, `Pitch`, and `Status update`, in that order. Do not combine the name and TL;DR or add other default rows. Never mark a topic Ready when its required content is unverified.
 - Keep each finding to one concrete point, usually three to seven words. Prefer `Milestones don’t say what will be finished`. Avoid ambiguous phrases such as `Workstream names lack completion tests` or `Milestones could be more actionable`. Use `Done when` rather than `test` when asking how completion will be confirmed. Green rows need only a brief fact. Put secondary details in the draft conversation. Link the topic or finding to supporting evidence where available instead of adding an evidence paragraph. Do not hide material contradictions or access limits to meet the length target.
 - Write short, direct sentences in scorecards, questions, and drafts. Do not join clauses with semicolons, colons, or em dashes. Use a period, a conjunction, or a separate row. Preserve punctuation inside URLs, identifiers, and quoted source text when necessary.
 - End with `Next actions` and up to three concrete actions, ordered by what unblocks the project. Start each with a verb and name the decision or deliverable: `Set a delivery date`, not `Improve planning`. Combine related fixes; leave other gaps visible in the table. Include an owner or deadline only when established. If nothing needs action, say so without inventing work.

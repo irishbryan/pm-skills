@@ -23,9 +23,8 @@ Pull the highest-signal takeaways out of recent meetings so a PM can quickly sha
 # Instructions
 
 - Use local context only for defaults like role, team, company, product area, and timezone. Do not treat it as meeting evidence.
-- Preferred tool: Granola.
-- Use Granola when connected; otherwise ask the user to paste meeting notes or a transcript excerpt.
-- Use the user input as a topic, date, or meeting filter when provided.
+- Start with any notes, transcript, or meeting link the user supplied. Summarize that material directly. If a link is inaccessible, ask for the relevant excerpt.
+- When the user asks you to find a meeting or supplies only a title, topic, or date, use Granola if connected. Otherwise ask for notes.
 - If the user gives an exact title or narrow filter, digest that meeting.
 - If multiple plausible meetings match, ask the user to narrow before summarizing.
 - If no meeting matches, say no matching Granola meeting was found and ask for a tighter title, date, or topic.

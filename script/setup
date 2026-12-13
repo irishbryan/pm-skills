@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
 PRIMARY_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/pm-skills/config.yml"
 FALLBACK_CONFIG_PATH="$HOME/.pm-skills/config.yml"
@@ -12,6 +12,8 @@ LEGACY_CODEX_SKILLS_TARGET="$HOME/.codex/skills"
 LEGACY_CODEX_NAMESPACE="$HOME/.codex/skills/pm-skills"
 MANAGED_COMMENT="<!-- managed-by: pm-skills repo=irishbryan/pm-skills -->"
 LEGACY_MANAGED_COMMENT="<!-- managed-by: pm-skills -->"
+
+source "$SCRIPT_DIR/lib/install-paths.sh"
 
 display_path() {
   case "$1" in
@@ -34,34 +36,6 @@ config_path() {
   fi
 }
 
-canonical_path() {
-  local path="$1"
-  if [ -d "$path" ]; then
-    (cd "$path" && pwd -P)
-  else
-    (cd "$(dirname "$path")" && printf '%s/%s\n' "$(pwd -P)" "$(basename "$path")")
-  fi
-}
-
-resolve_link_target() {
-  local link_path="$1" raw_target="" combined_path=""
-  raw_target="$(readlink "$link_path")" || return 1
-  if [[ "$raw_target" = /* ]]; then
-    if [ -e "$raw_target" ]; then
-      canonical_path "$raw_target"
-    else
-      printf '%s\n' "$raw_target"
-    fi
-  else
-    combined_path="$(cd "$(dirname "$link_path")" && pwd -P)/$raw_target"
-    if [ -e "$combined_path" ]; then
-      canonical_path "$combined_path"
-    else
-      printf '%s\n' "$combined_path"
-    fi
-  fi
-}
-
 skill_names() {
   find "$REPO_DIR/skills" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort
 }
@@ -72,25 +46,6 @@ skill_source_dir() {
 
 installed_skill_name() {
   printf 'pm-skills:%s\n' "$1"
-}
-
-extract_description() {
-  awk -F': ' '/^description:/ {print $2; exit}' "$1"
-}
-
-is_managed_command_file() {
-  [ -f "$1" ] && { grep -Fxq "$MANAGED_COMMENT" "$1" || grep -Fxq "$LEGACY_MANAGED_COMMENT" "$1"; }
-}
-
-is_owned_skill_target() {
-  local path="$1" skill="$2"
-  case "$path" in
-    "$REPO_DIR/skills/$skill") return 0 ;;
-    "$REPO_DIR/adapters/claude/skills/$skill") return 0 ;;
-    "$REPO_DIR/plugins/pm-skills/skills/$skill") return 0 ;;
-    "$REPO_DIR/adapters/codex/pm-skills/$skill") return 0 ;;
-    *) return 1 ;;
-  esac
 }
 
 remove_legacy_codex_namespace_if_owned() {
@@ -106,53 +61,34 @@ remove_legacy_codex_namespace_if_owned() {
   fi
 }
 
-config_value() {
-  local file_path="$1" key="$2"
-  [ -f "$file_path" ] || return 0
-  awk -F': ' -v key="$key" '$1 == "  " key {print $2; exit}' "$file_path"
-}
-
 prompt_with_default() {
   local prompt="$1" default_value="${2:-}" value=""
-  read -r -p "$prompt: " value || exit 130
+  IFS= read -r -p "$prompt: " value || exit 130
   printf '%s' "${value:-$default_value}"
 }
 
+write_profile_field() {
+  local key="$1" value="$2"
+  if [ -n "$value" ]; then
+    # In a YAML single-quoted scalar, a literal apostrophe is doubled.
+    value="$(printf '%s\n' "$value" | sed "s/'/''/g")"
+    printf "  %s: '%s'\n" "$key" "$value"
+  fi
+}
+
 write_config() {
-  local file_path="$1" name="$2" email="$3" role="$4" team="$5" company="$6" product_area="$7" manager_name="$8" timezone="$9"
+  local file_path="$1"
   mkdir -p "$(dirname "$file_path")"
   {
     printf 'profile:\n'
-    if [ -n "$name" ]; then
-      printf '  name: %s\n' "$name"
-    fi
-    if [ -n "$email" ]; then
-      printf '  email: %s\n' "$email"
-    fi
-    if [ -n "$role" ]; then
-      printf '  role: %s\n' "$role"
-    fi
-    if [ -n "$team" ]; then
-      printf '  team: %s\n' "$team"
-    fi
-    if [ -n "$company" ]; then
-      printf '  company: %s\n' "$company"
-    fi
-    if [ -n "$product_area" ]; then
-      printf '  product_area: %s\n' "$product_area"
-    fi
-    if [ -n "$manager_name" ]; then
-      printf '  manager_name: %s\n' "$manager_name"
-    fi
-    if [ -n "$timezone" ]; then
-      printf '  timezone: %s\n' "$timezone"
-    fi
+    write_profile_field name "$2"
+    write_profile_field email "$3"
+    write_profile_field team "$4"
   } >"$file_path"
 }
 
 write_claude_router() {
-  local target_path="$CLAUDE_COMMANDS_TARGET/pm-skills.md"
-  cat >"$target_path" <<EOF
+  cat <<EOF
 ---
 description: Browse the installed pm-skills commands.
 argument-hint: [skill name and optional context]
@@ -167,41 +103,26 @@ If the first argument matches one of those skills, route the request there.
 EOF
 }
 
-cleanup_legacy_skill_link() {
-  local root="$1" skill="$2" legacy_path="" current_target=""
-  legacy_path="$root/pm-skills-$skill"
-  if [ -L "$legacy_path" ]; then
-    current_target="$(resolve_link_target "$legacy_path")"
-    if is_owned_skill_target "$current_target" "$skill"; then
-      rm "$legacy_path"
+sync_claude_router() {
+  local target_path="$CLAUDE_COMMANDS_TARGET/pm-skills.md" temp_path=""
+  if [ -e "$target_path" ] || [ -L "$target_path" ]; then
+    if [ -d "$target_path" ] || ! is_managed_command_file "$target_path"; then
+      printf '  SKIP %s (conflict)\n' "$(display_path "$target_path")"
+      return
     fi
   fi
-}
-
-cleanup_legacy_codex_skill_links() {
-  local skill="$1" legacy_path="" current_target=""
-  for legacy_path in "$LEGACY_CODEX_SKILLS_TARGET/$(installed_skill_name "$skill")" "$LEGACY_CODEX_SKILLS_TARGET/pm-skills-$skill"; do
-    if [ -L "$legacy_path" ]; then
-      current_target="$(resolve_link_target "$legacy_path")"
-      if is_owned_skill_target "$current_target" "$skill"; then
-        rm "$legacy_path"
-      fi
-    fi
-  done
-}
-
-sync_claude_router() {
-  local target_path="$CLAUDE_COMMANDS_TARGET/pm-skills.md"
-  if [ -e "$target_path" ] && [ ! -L "$target_path" ] && ! is_managed_command_file "$target_path"; then
+  temp_path="$(mktemp "$CLAUDE_COMMANDS_TARGET/.pm-skills.XXXXXX")"
+  if write_claude_router >"$temp_path" && mv -f "$temp_path" "$target_path"; then
     return
   fi
-  write_claude_router
+  rm -f "$temp_path"
+  return 1
 }
 
 remove_managed_claude_skill_command() {
   local skill="$1" path=""
   for path in "$CLAUDE_COMMANDS_TARGET/pm-skills:$skill.md" "$CLAUDE_COMMANDS_TARGET/pm-skills-$skill.md"; do
-    if [ -f "$path" ] && is_managed_command_file "$path"; then
+    if is_managed_command_file "$path"; then
       rm "$path"
     fi
   done
@@ -213,32 +134,52 @@ sync_skill_link() {
   source_path="$(skill_source_dir "$skill")"
 
   if [ -L "$target_path" ]; then
-    current_target="$(resolve_link_target "$target_path")"
-    if [ "$current_target" = "$(canonical_path "$source_path")" ]; then
-      printf 'ok\n'
-      return
+    current_target="$(resolve_link_target "$target_path")" || return 1
+    if [ "$current_target" = "$source_path" ]; then
+      return 0
     fi
     if is_owned_skill_target "$current_target" "$skill"; then
-      rm "$target_path"
-      ln -s "$source_path" "$target_path"
-      printf 'ok\n'
+      ln -sfn "$source_path" "$target_path"
       return
     fi
-    printf 'conflict\n'
+  elif [ ! -e "$target_path" ]; then
+    ln -s "$source_path" "$target_path"
     return
   fi
+  printf '  SKIP %s (conflict)\n' "$(display_path "$target_path")"
+  # A conflict skips this adapter. Other errors should stop setup.
+  return 2
+}
 
-  if [ -e "$target_path" ]; then
-    printf 'conflict\n'
-    return
+cleanup_skill_link() {
+  local path="$1" skill="$2"
+  if [ -L "$path" ] && is_owned_skill_target "$(resolve_link_target "$path")" "$skill"; then
+    rm "$path"
   fi
+}
 
-  ln -s "$source_path" "$target_path"
-  printf 'ok\n'
+cleanup_replaced_entries() {
+  local root="$1" skill="$2" old_name=""
+  local names=("$skill")
+  if [ "$skill" = status-update ]; then
+    names+=(my-status team-status)
+  fi
+  for old_name in "${names[@]}"; do
+    cleanup_skill_link "$root/pm-skills-$old_name" "$old_name"
+    if [ "$old_name" != "$skill" ]; then
+      cleanup_skill_link "$root/pm-skills:$old_name" "$old_name"
+    fi
+    if [ "$root" = "$CLAUDE_SKILLS_TARGET" ]; then
+      remove_managed_claude_skill_command "$old_name"
+    elif ! [ "$root" -ef "$LEGACY_CODEX_SKILLS_TARGET" ]; then
+      cleanup_skill_link "$LEGACY_CODEX_SKILLS_TARGET/pm-skills:$old_name" "$old_name"
+      cleanup_skill_link "$LEGACY_CODEX_SKILLS_TARGET/pm-skills-$old_name" "$old_name"
+    fi
+  done
 }
 
 main() {
-  local config_file="" name="" email="" role="" team="" company="" product_area="" manager_name="" timezone="" skill="" claude_skill_status="" codex_skill_status="" status=""
+  local config_file="" name="" email="" team="" skill="" installed="" all_codex_ready=true
 
   echo '╭────────────────────────────╮'
   echo '│         pm-skills          │'
@@ -249,22 +190,8 @@ main() {
 
   if [ -f "$config_file" ]; then
     echo "Personal context ($(display_path "$config_file"))"
-    name="$(config_value "$config_file" name)"
-    email="$(config_value "$config_file" email)"
-    role="$(config_value "$config_file" role)"
-    team="$(config_value "$config_file" team)"
-    company="$(config_value "$config_file" company)"
-    product_area="$(config_value "$config_file" product_area)"
-    manager_name="$(config_value "$config_file" manager_name)"
-    timezone="$(config_value "$config_file" timezone)"
-    [ -n "$name" ] && printf '  name:         %s\n' "$name"
-    [ -n "$email" ] && printf '  email:        %s\n' "$email"
-    [ -n "$role" ] && printf '  role:         %s\n' "$role"
-    [ -n "$team" ] && printf '  team:         %s\n' "$team"
-    [ -n "$company" ] && printf '  company:      %s\n' "$company"
-    [ -n "$product_area" ] && printf '  product_area: %s\n' "$product_area"
-    [ -n "$manager_name" ] && printf '  manager:      %s\n' "$manager_name"
-    [ -n "$timezone" ] && printf '  timezone:     %s\n' "$timezone"
+    # Display profile fields as written, including quoted or older plain scalars.
+    sed -nE '/^  (name|email|role|team|company|product_area|manager_name|timezone):/p' "$config_file"
     echo ""
     echo "  Edit $(display_path "$config_file") to update."
     echo ""
@@ -274,12 +201,7 @@ main() {
     name="$(prompt_with_default "Your name (optional)" "")"
     email="$(prompt_with_default "Your work email (optional)" "")"
     team="$(prompt_with_default "Your team name (optional)" "")"
-    role=""
-    company=""
-    product_area=""
-    manager_name=""
-    timezone=""
-    write_config "$config_file" "$name" "$email" "$role" "$team" "$company" "$product_area" "$manager_name" "$timezone"
+    write_config "$config_file" "$name" "$email" "$team"
     echo ""
     echo "Config saved"
     echo "  $(display_path "$config_file")"
@@ -287,30 +209,36 @@ main() {
   fi
 
   mkdir -p "$CLAUDE_COMMANDS_TARGET" "$CLAUDE_SKILLS_TARGET" "$CODEX_SKILLS_TARGET"
-  remove_legacy_codex_namespace_if_owned
   sync_claude_router
 
   echo "Skills"
   while IFS= read -r skill; do
-    cleanup_legacy_skill_link "$CLAUDE_SKILLS_TARGET" "$skill"
-    cleanup_legacy_codex_skill_links "$skill"
-    remove_managed_claude_skill_command "$skill"
-    claude_skill_status="$(sync_skill_link "$skill" "$CLAUDE_SKILLS_TARGET")"
-    codex_skill_status="$(sync_skill_link "$skill" "$CODEX_SKILLS_TARGET")"
-
-    if [ "$claude_skill_status" = "conflict" ] || [ "$codex_skill_status" = "conflict" ]; then
-      status="SKIP"
-      printf '  %-4s %s (conflict)\n' "$status" "$skill"
+    installed=true
+    if sync_skill_link "$skill" "$CLAUDE_SKILLS_TARGET"; then
+      cleanup_replaced_entries "$CLAUDE_SKILLS_TARGET" "$skill"
     else
-      status="OK"
-      printf '  %-4s %s\n' "$status" "$skill"
+      [ "$?" -eq 2 ] || return 1
+      installed=false
+    fi
+    if sync_skill_link "$skill" "$CODEX_SKILLS_TARGET"; then
+      cleanup_replaced_entries "$CODEX_SKILLS_TARGET" "$skill"
+    else
+      [ "$?" -eq 2 ] || return 1
+      all_codex_ready=false
+      installed=false
+    fi
+    if [ "$installed" = true ]; then
+      printf '  %-4s %s\n' OK "$skill"
     fi
   done < <(skill_names)
+  if [ "$all_codex_ready" = true ]; then
+    remove_legacy_codex_namespace_if_owned
+  fi
 
   echo ""
   echo "Next"
-  echo "  Claude Code: /pm-skills:my-status"
-  echo "  Codex:       \$pm-skills:my-status"
+  echo "  Claude Code: /pm-skills:status-update"
+  echo "  Codex:       \$pm-skills:status-update"
   echo ""
   echo "Tip"
   echo "  Connect MCPs like Linear, Slack, and Granola for better results."

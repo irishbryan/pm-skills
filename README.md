@@ -15,8 +15,7 @@
 | `estimate-timeline` | Creating launch estimates with milestones, risks, and scope tradeoffs |
 | `tidy-project` | Auditing project content and recent status updates, then drafting improvements for confirmation before updating |
 | `make-decision` | Turning fuzzy tradeoffs into decision memos with recommendations |
-| `my-status` | Drafting concise personal PM status updates |
-| `team-status` | Summarizing shipped work, in-flight work, risks, and upcoming dates |
+| `status-update` | Drafting a personal, team, or project update from context links, pasted notes, or recent work |
 | `meeting-digest` | Pulling decisions, context, and action items out of meeting notes |
 | `slack-recap` | Prioritizing missed Slack context into urgent items, actions, reviews, and FYIs |
 | `triage-feedback` | Auditing feedback against tracked work and finding coverage gaps |
@@ -35,6 +34,8 @@ cd pm-skills
 |---|---|
 | Claude Code | `/pm-skills:frame-problem` |
 | Codex | `$pm-skills:frame-problem` |
+
+For example, use `$pm-skills:status-update Draft this week’s project update from these links` and include the relevant project, issues, or notes. Use “my update” for a personal update or name a team for a team rollup. Each uses the same progress, next steps, and risks/asks format.
 
 ## Notes
 

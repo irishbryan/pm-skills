@@ -1,4 +1,4 @@
-<!-- Fictional Lovable project reviewed December 9, 2026. Link findings to inspected evidence in a live review. Draft changes separately and obtain confirmation before applying. -->
+<!-- Fictional project reviewed December 9, 2026. Link findings to inspected evidence in a live review. Draft changes separately and obtain confirmation before applying. -->
 
 # Onboarding v2 · In progress
 
@@ -8,7 +8,7 @@
 | TL;DR | 🟡 Improve | Summary omits the problem |
 | Milestones | 🔴 Fix | Milestones don’t say what will be finished |
 | Problem | 🟢 Ready | Inviting teammates one by one is slow |
-| Target date (MMDD) | 🟢 Ready | 0115 (January 15, 2027), estimated |
+| Target date | 🟢 Ready | January 15, 2027, estimated |
 | Pitch | 🟢 Ready | Bulk invites with clear scope and effort |
 | Status update | 🟡 Improve | November 29, 2026 · 10 days ago |
 

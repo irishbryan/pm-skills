@@ -5,7 +5,7 @@ description: Create a launch timeline estimate for project planning, fixed dates
 
 # Purpose
 
-Help a PM run a short estimation workshop that results in a credible launch-oriented timeline with dated milestones, explicit scope tradeoffs, and a clear MMDD shorthand for the project.
+Help a PM run a short estimation workshop that results in a credible launch-oriented timeline with dated milestones and explicit scope tradeoffs.
 
 # When to use
 
@@ -37,8 +37,7 @@ Help a PM run a short estimation workshop that results in a credible launch-orie
 - Ask one or two questions at a time.
 - Treat every estimate as imperfect. Speak in terms of the best current estimate, the main risks, and the likeliest scope cuts.
 - Use fixed time, variable scope. Protect the chosen launch date by moving work out of `Must` scope before moving the date.
-- Every project needs an MMDD shorthand tied to the launch date. Include it as `Project MMDD: {MMDD} ({Month Day})` in the output, but do not append it to the project title unless the user asks.
-- Pair MMDD dates with a human-readable month and day in parentheses in the final output to avoid regional date ambiguity.
+- Use the team's preferred date format. Otherwise write unambiguous dates such as June 12, 2026. Preserve the precision of source dates, including month or quarter estimates, and ask before narrowing a window to a specific day.
 - If the team starts from a fixed launch date, work backward to the milestones.
 - If the team starts without a fixed launch date, sequence the milestones first, propose a launch date, and ask the user to confirm it before finalizing the output.
 - If the user wants to fast-track, ask for the project name, goal, launch mode, rough scope, must-have scope, constraints, dependencies, target date, and rollout expectations.
@@ -57,4 +56,4 @@ Help a PM run a short estimation workshop that results in a credible launch-orie
 
 # Output
 
-A concise estimate summary that includes a launch date, the project MMDD, dated milestones, and the main scope tradeoffs in a format that can be pasted into Linear or a planning doc.
+A concise estimate summary that includes a launch date, dated milestones, and the main scope tradeoffs in a format that can be pasted into Linear or a planning doc.
