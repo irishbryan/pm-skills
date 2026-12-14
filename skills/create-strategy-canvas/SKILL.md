@@ -77,11 +77,11 @@ Use [examples/output.md](examples/output.md) as the canonical output shape. Keep
 
 Treat the `tl;dr` as the unnumbered lead, not a section. Follow it with these sequential numbered section headings:
 
-1. `Competitive Factors`
-2. `Comparator Selection`
-3. `Comparator Dossiers`
-4. `Strategy Canvas`
-5. `Visuals`
+1. `Visuals`
+2. `Competitive Factors`
+3. `Comparator Selection`
+4. `Comparator Dossiers`
+5. `Strategy Canvas`
 6. `Curve Interpretation`
 7. `ERRC Moves`
 8. `Evidence Gaps and Open Questions`

@@ -19,6 +19,6 @@ Use the requested person, team, project, audience, and reporting period. Default
 Use the same format for every scope and input source. See the [team example](examples/output.md) or [personal example](examples/personal.md).
 
 1. Start with an unnumbered title naming the scope and period. Follow it with a single `**tl;dr:**` line giving the most important outcome, next priority, and material risk or ask when present.
-2. Use the unnumbered headings `PROGRESS`, `WHAT'S NEXT`, and `RISKS/ASKS`, in that order. Put shipped and in-flight work under progress and upcoming actions, milestones, and dates under what's next. Start each risk or ask with `RISK:` or `ASK:`.
+2. Use the unnumbered headings `PROGRESS`, `WHAT'S NEXT`, and `RISKS/ASKS`, in that order. Put shipped and in-flight work under progress and upcoming actions, milestones, and dates under what's next. Start each risk or ask with `RISK:` or `ASK:`. When an ask addresses a risk, use one `ASK:` item that gives the action and what depends on it. Keep independent risks separate.
 3. Restart the numbered list at 1 in each section. If every item in a list is one sentence, leave them unbolded. If any item needs more than one sentence, bold the first sentence of every item in that list. Use `None this period` for a known empty section. Say when the sources leave a section unknown.
 4. Link project names where useful, use readable dates, and omit issue IDs from the prose. Keep personal updates within 250 words and team or project updates within 300 words.

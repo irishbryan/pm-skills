@@ -13,5 +13,4 @@
 
 ## RISKS/ASKS
 
-1. **RISK: Billing migration timing is still uncertain.** The dependency on the vendor contract review could push this work into next cycle.
-2. **ASK: Confirm the responsible team and completion date for the vendor contract review.** The team needs both to finalize migration timing.
+1. ASK: Confirm who owns the vendor contract review and when it will finish so the team can schedule the billing migration.

@@ -1,24 +1,20 @@
-# Fix broken password reset flow for SSO users
+# Direct SSO users from password reset to sign-in
 
-**tl;dr:** SSO users hit a dead end in password reset because the flow does not detect their auth method. Show a clear explanation and route them to SSO sign-in.
+**tl;dr:** Give SSO users a way to sign in when they reach password reset.
 
 ## 1. The Problem
 
-1. **SSO users land on a password reset page that does not apply to them.** They enter their email, wait for a reset link that never arrives, and then contact Support.
-2. **Support is handling these tickets weekly.** The fix is straightforward but nobody has picked it up because the issue was never clearly filed.
+Users wait for a reset email that never arrives. Support handles these requests weekly.
 
 ## 2. What Done Looks Like
 
-1. **SSO users see a clear message explaining they sign in through their identity provider.** The message appears after they enter their email, before they expect a reset link.
-2. **The message includes a link or redirect to their SSO login page.** Users can recover on their own without contacting Support.
-3. **Support ticket volume for this issue drops to near zero.** Measurable within one week of launch.
+1. After entering their email, SSO users see why they won’t receive a reset link.
+2. They can open their organization’s sign-in page from that message.
 
 ## 3. Suggested Approach
 
-1. **Check the user's auth method after email entry on the reset page.** If the account is SSO-only, show the redirect message instead of sending a reset link.
-2. **Reuse the existing SSO detection logic from the login flow.** No new auth infrastructure needed.
+Reuse the SSO detection already used at login.
 
 ## 4. Out of Scope
 
-1. **Reworking the full password reset flow.** Only the SSO edge case matters here.
-2. **Changes to the SSO login page itself.** That is a separate concern.
+Redesigning password reset or the SSO sign-in page.

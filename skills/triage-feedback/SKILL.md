@@ -57,7 +57,8 @@ Help a PM find product feedback from a specific source, check whether it is trac
 - Limit the table to 15 rows, sorted by urgency first and newest date second.
 - If more findings exist, mention the overflow count in the `tl;dr`.
 - Include `Not checked` in the `tl;dr` only when one or more rows were not checked against a tracker.
-- If there are no untracked items, replace the issue-creation prompt with a brief note that no new issues are needed.
+- Base the coverage conclusion on all findings, including overflow. Say that no new issues are needed only when every finding is confirmed tracked. If the search found nothing, report zero findings in the searched scope.
+- For `Not checked` rows, report how many still need a tracker check. For `Needs review` rows, identify the match to resolve. If every row is unchecked, use a lead such as `Seven findings. Tracker coverage unknown.`
 - After presenting the report, offer to create issues for untracked items only when a tracker tool is available.
 - Do not recommend creating an issue for a `Needs review` row until the possible tracker match has been resolved.
 - If no tracker tool is available, offer to draft issue text for untracked items instead.

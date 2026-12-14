@@ -14,5 +14,4 @@
 
 ## RISKS/ASKS
 
-1. **RISK: Support capacity is still thin for the onboarding rollout.** If we cannot confirm coverage by Thursday, the launch date should move.
-2. **ASK: Confirm Support coverage by Thursday.** I need a named contact for launch-day questions and escalations.
+1. ASK: Confirm a Support contact for launch-day questions by Thursday to keep the onboarding rollout on schedule.
