@@ -1,4 +1,13 @@
 # Shared by setup and uninstall. Paths are scoped to this checkout.
+AMP_SKILLS_TARGET="$HOME/.config/agents/skills"
+AMP_MANAGED_COMMENT="<!-- managed-by: pm-skills source=$REPO_DIR -->"
+
+is_managed_amp_skill() {
+  local dir="$1"
+  [ ! -L "$dir" ] && [ ! -L "$dir/SKILL.md" ] && [ -f "$dir/SKILL.md" ] &&
+    grep -Fxq "$AMP_MANAGED_COMMENT" "$dir/SKILL.md"
+}
+
 canonical_path() {
   local path="$1"
   if [ -d "$path" ]; then

@@ -151,6 +151,40 @@ sync_skill_link() {
   return 2
 }
 
+sync_amp_skill() {
+  local source="$REPO_DIR/skills/$1" dir="$AMP_SKILLS_TARGET/pm-skills-$1"
+  local resource="" link="" temp_path=""
+  if [ -e "$dir" ] || [ -L "$dir" ]; then
+    if ! is_managed_amp_skill "$dir"; then
+      printf '  SKIP %s (conflict)\n' "$(display_path "$dir")"
+      return 2
+    fi
+  else
+    mkdir "$dir" || return 1
+  fi
+
+  # Amp rejects colons in skill names. Keep cross-skill references in sync too.
+  temp_path="$(mktemp "$dir/.SKILL.XXXXXX")" || return 1
+  if ! { sed 's/pm-skills:/pm-skills-/g' "$source/SKILL.md" && printf '\n%s\n' "$AMP_MANAGED_COMMENT"; } >"$temp_path" ||
+     ! mv -f "$temp_path" "$dir/SKILL.md"; then
+    rm -f "$temp_path"
+    return 1
+  fi
+
+  for resource in "$source"/*; do
+    [ "${resource##*/}" != SKILL.md ] || continue
+    link="$dir/${resource##*/}"
+    if [ -e "$link" ] || [ -L "$link" ]; then
+      if [ ! -L "$link" ] || [ "$(readlink "$link")" != "$resource" ]; then
+        printf '  SKIP %s (conflict)\n' "$(display_path "$link")"
+        return 2
+      fi
+    else
+      ln -s "$resource" "$link" || return 1
+    fi
+  done
+}
+
 cleanup_skill_link() {
   local path="$1" skill="$2"
   if [ -L "$path" ] && is_owned_skill_target "$(resolve_link_target "$path")" "$skill"; then
@@ -209,6 +243,11 @@ main() {
   fi
 
   mkdir -p "$CLAUDE_COMMANDS_TARGET" "$CLAUDE_SKILLS_TARGET" "$CODEX_SKILLS_TARGET"
+  if ! mkdir -p "$AMP_SKILLS_TARGET" 2>/dev/null; then
+    # Amp also discovers ~/.agents/skills when ~/.config is unavailable.
+    AMP_SKILLS_TARGET="$CODEX_SKILLS_TARGET"
+    echo "Using $(display_path "$AMP_SKILLS_TARGET") for Amp"
+  fi
   sync_claude_router
 
   echo "Skills"
@@ -227,6 +266,10 @@ main() {
       all_codex_ready=false
       installed=false
     fi
+    sync_amp_skill "$skill" || {
+      [ "$?" -eq 2 ] || return 1
+      installed=false
+    }
     if [ "$installed" = true ]; then
       printf '  %-4s %s\n' OK "$skill"
     fi
@@ -239,6 +282,7 @@ main() {
   echo "Next"
   echo "  Claude Code: /pm-skills:status-update"
   echo "  Codex:       \$pm-skills:status-update"
+  echo "  Amp:         Use pm-skills-status-update to draft my weekly update."
   echo ""
   echo "Tip"
   echo "  Connect MCPs like Linear, Slack, and Granola for better results."

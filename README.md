@@ -23,17 +23,20 @@
 ## Install
 
 ```bash
-git clone <repo>
+git clone https://github.com/irishbryan/pm-claude-skills.git pm-skills
 cd pm-skills
 ./script/setup
 ```
 
+One run installs the skills for Claude Code, Codex, and Amp on this machine. Keep the checkout in place: setup links the skills’ examples and references back to it.
+
 ## Use
 
-| Agent | Command |
+| Agent | Command or prompt |
 |---|---|
 | Claude Code | `/pm-skills:frame-problem` |
 | Codex | `$pm-skills:frame-problem` |
+| Amp | `Use pm-skills-frame-problem to frame this request.` |
 
 For example, use `$pm-skills:status-update Draft this week’s project update from these links` and include the relevant project, issues, or notes. Use “my update” for a personal update or name a team for a team rollup. Each uses the same progress, next steps, and risks/asks format.
 
@@ -52,8 +55,14 @@ git pull
 ./script/setup
 ```
 
+Amp requires hyphens instead of colons in skill names. Setup refreshes `pm-skills-<skill>/SKILL.md` in [Amp’s user skills directory](https://ampcode.com/docs/customize/skills#skill-sources-and-precedence), `~/.config/agents/skills/`, falling back to `~/.agents/skills/` if it can’t create that directory. It skips conflicting installs and leaves the Claude Code and Codex command names unchanged.
+
+Run `amp skills list` to check for `pm-skills-status-update`. Amp may also report invalid names for the `pm-skills:` links it finds while scanning Claude Code and Codex skills. Those warnings don’t prevent the hyphenated skills from loading. In an open Amp thread, ask “Reload my skills” to pick up changes.
+
 ## Uninstall
 
 ```bash
 ./script/uninstall
 ```
+
+This removes the skills managed by this checkout for all three agents and asks whether to keep your local context.

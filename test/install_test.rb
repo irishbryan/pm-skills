@@ -12,6 +12,7 @@ class InstallTest < Minitest::Test
     @commands = File.join(@fixture, ".claude/commands")
     @claude = File.join(@fixture, ".claude/skills")
     @codex = File.join(@fixture, ".agents/skills")
+    @amp = File.join(@fixture, ".config/agents/skills")
     @legacy = File.join(@fixture, ".codex/skills")
     @config = File.join(@fixture, ".config/pm-skills/config.yml")
     FileUtils.mkdir_p([@commands, @claude, @codex, @legacy])
@@ -54,6 +55,60 @@ class InstallTest < Minitest::Test
     assert_empty Dir.children(@codex)
     run_script("uninstall", input: "y\n")
     refute File.exist?(@config)
+  end
+
+  def test_amp_installs_valid_names_and_refreshes_skills_and_resources
+    run_script("setup", input: "\n\n\n")
+    skills = Dir.children(File.join(REPO, "skills")).sort
+    assert_equal skills.map { |s| "pm-skills-#{s}" }, Dir.children(@amp).sort
+    skills.each do |skill|
+      name = "pm-skills-#{skill}"
+      file = File.join(@amp, name, "SKILL.md")
+      assert_equal name, YAML.safe_load_file(file).fetch("name")
+      assert File.file?(File.join(@amp, name, "examples/output.md"))
+    end
+
+    tidy = File.join(@amp, "pm-skills-tidy-project")
+    file = File.join(tidy, "SKILL.md")
+    original = File.read(file)
+    assert_includes original, "`pm-skills-status-update`"
+    refute_includes original, "pm-skills:"
+    File.write(file, original.sub("pm-skills-status-update", "old-name"))
+    File.unlink(File.join(tidy, "references"))
+    run_script("setup")
+    assert_equal original, File.read(file)
+    assert File.file?(File.join(tidy, "references/status-requirements.md"))
+    run_script("uninstall", input: "n\n")
+    assert_empty Dir.children(@amp)
+  end
+
+  def test_amp_conflicts_leave_user_files_and_other_installs_alone
+    personal = File.join(@amp, "pm-skills-create-issue")
+    FileUtils.mkdir_p(personal)
+    file = File.join(personal, "SKILL.md")
+    File.write(file, "Personal skill\n")
+    link = File.join(@amp, "pm-skills-status-update")
+    File.symlink(personal, link)
+    output = run_script("setup", input: "\n\n\n")
+    assert_includes output, "SKIP ~/.config/agents/skills/pm-skills-create-issue (conflict)"
+    [@claude, @codex].each do |root|
+      assert File.file?(File.join(root, "pm-skills:create-issue/SKILL.md"))
+    end
+    run_script("uninstall", input: "n\n")
+    assert_equal personal, File.readlink(link)
+    assert_equal "Personal skill\n", File.read(file)
+    assert_equal ["SKILL.md"], Dir.children(personal)
+  end
+
+  def test_setup_still_works_without_a_config_directory
+    File.write(File.join(@fixture, ".config"), "unavailable")
+    run_script("setup", input: "\n\n\n")
+    run_script("setup")
+    assert File.file?(File.join(@fixture, ".pm-skills/config.yml"))
+    assert File.file?(File.join(@codex, "pm-skills-status-update/SKILL.md"))
+    assert File.file?(File.join(@codex, "pm-skills:status-update/SKILL.md"))
+    run_script("uninstall", input: "y\n")
+    assert_empty Dir.children(@codex)
   end
 
   def test_user_router_link_is_preserved
